@@ -8,7 +8,7 @@ raw pages into context (median ~98% fewer tokens than raw HTML).
 ## Install
 
 ```bash
-git clone https://github.com/icosaedro-git/toolsnap-antigravity-plugin ~/.gemini/antigravity-cli/plugins/toolsnap
+git clone https://github.com/ToolSnap-app/toolsnap-antigravity-plugin ~/.gemini/antigravity-cli/plugins/toolsnap
 agy plugin install ~/.gemini/antigravity-cli/plugins/toolsnap
 ```
 
@@ -16,7 +16,7 @@ ToolSnap is a remote MCP server (streamable HTTP) on Cloudflare — nothing runs
 locally, and the free tools need no account or API key.
 
 Migrating from Gemini CLI and already had the
-[ToolSnap Gemini CLI extension](https://github.com/icosaedro-git/toolsnap-gemini-extension)
+[ToolSnap Gemini CLI extension](https://github.com/ToolSnap-app/toolsnap-gemini-extension)
 installed? Antigravity's first-launch onboarding auto-converts it to this same
 plugin shape — no separate install needed.
 
