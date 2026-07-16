@@ -1,0 +1,5 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "toolsnap",
+  "description": "Deterministic web and document extraction via the ToolSnap MCP server."
+}
