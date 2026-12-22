@@ -40,26 +40,30 @@ local PDFs, CSVs and documents, run the local companion instead: the
 or later). It reads files by path on your machine and forwards every other tool
 to the server, so it takes the place of the plugin's connection.
 
-1. In the Antigravity CLI, open `/mcp`, select the ToolSnap server under
-   **Plugins** and choose **Disable**. The plugin's rule stays active.
-2. Add the companion, with one `--root` per folder it may read:
+Add it under `toolsnap_toolsnap`, the name Antigravity gives the plugin's server,
+so that it replaces the remote connection instead of running next to it. Pass one
+`--root` per folder it may read, then restart Antigravity:
 
-   ```bash
-   agy mcp add toolsnap-local -- npx -y toolsnap --root ~/Documents/contracts
-   ```
+```bash
+agy mcp add toolsnap_toolsnap -- npx -y toolsnap --root ~/Documents/contracts
+```
 
-   Or edit `~/.gemini/config/mcp_config.json`, which the IDE reads too:
+Or add the same entry to `~/.gemini/config/mcp_config.json`:
 
-   ```json
-   {
-     "mcpServers": {
-       "toolsnap-local": {
-         "command": "npx",
-         "args": ["-y", "toolsnap", "--root", "/Users/you/Documents/contracts"]
-       }
-     }
-   }
-   ```
+```json
+{
+  "mcpServers": {
+    "toolsnap_toolsnap": {
+      "command": "npx",
+      "args": ["-y", "toolsnap", "--root", "/Users/you/Documents/contracts"]
+    }
+  }
+}
+```
+
+The plugin's rule stays active. To go back to the remote connection, run
+`agy mcp remove toolsnap_toolsnap`. **Disable** in `/mcp` is not enough: in
+Antigravity CLI 1.6.2 it leaves a plugin's server connected.
 
 Online is the companion's default mode: an agent that can read local files and
 also ask the server to fetch a URL could put what it read into that URL, and
